@@ -3,42 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tabi Coiffeur - دالتك</title>
+<title>Tabi Coiffeur</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;font-family:Arial}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial}
 .screen{position:relative;max-width:520px;margin:auto}
 .screen img{width:100%;display:block}
-.btn{position:absolute;bottom:13%;width:42%;height:19%;cursor:pointer;background:transparent;border:0}
-.normal{right:5%}
-.vip{left:5%}
-form{display:none;max-width:520px;margin:auto;padding:22px;background:#111;color:#fff;border-top:2px solid #d4af37}
-h2{text-align:center;color:#e8c766;margin-bottom:14px}
+.btn{position:absolute;bottom:13%;width:42%;height:9%;opacity:0;border:0}
+.normal{right:5%}.vip{left:5%}
+#screen2{display:none;cursor:pointer}
+form{display:none;max-width:520px;margin:auto;padding:20px}
+h2{text-align:center;color:#e8c766}
 label{display:block;margin-top:12px}
-input,select{width:100%;padding:14px;margin-top:6px;border:0;border-radius:10px;font-size:16px}
-button.submit{width:100%;padding:15px;margin-top:20px;border:0;border-radius:12px;background:#d4af37;font-size:18px;font-weight:bold}
-#msg{text-align:center;color:#7CFC98;line-height:1.9;margin-top:14px}
+input,select{width:100%;padding:14px;margin-top:6px;font-size:16px}
+button.submit{width:100%;padding:15px;margin-top:20px;background:#e8c766;border:0;font-size:18px}
+#msg{text-align:center;color:#7CFC98;line-height:1.8}
 </style>
 </head>
 <body>
-<div class="screen">
+<div class="screen" id="screen1">
 <img src="received_1229486986701819.jpeg" alt="Tabi Coiffeur">
-<button class="btn normal" onclick="showForm('حجز عادي')" aria-label="حجز عادي"></button>
-<button class="btn vip" onclick="showForm('حجز VIP')" aria-label="حجز VIP"></button>
+<button class="btn normal" onclick="showScreen2('حجز عادي')"></button>
+<button class="btn vip" onclick="showScreen2('حجز VIP')"></button>
+</div>
+<div class="screen" id="screen2" onclick="showForm()">
+<img src="received_1853146159138250.jpeg" alt="اختر الخدمة">
 </div>
 <form id="form" onsubmit="book(event)">
 <h2 id="type"></h2>
 <label>الاسم</label><input id="name" required>
 <label>الخدمة</label>
-<select id="service"><option>حلاقة عادية</option><option>حلاقة عصرية (ديغرادي)</option><option>حلاقة أطفال</option><option>حلاقة + لحية</option><option>لحية برك</option><option>طراساج</option><option>طراساج + لحية</option><option>شيشوار عادي</option><option>شيشوار + ليسور (بروشينغ)</option><option>شيشوار + ليسور 3D</option><option>بروتين</option><option>تنظيف الوجه</option><option>ماسك</option></select>
+<select id="service"><option>حلاقة عادية</option><option>حلاقة + لحية</option><option>VIP</option></select>
 <div id="timeBox"><label>الساعة</label><input id="time" type="time"></div>
 <button class="submit">تأكيد الحجز</button>
 <p id="msg"></p>
 </form>
 <script>
 let type='';
-function showForm(t){type=t;document.querySelector('.screen').style.display='none';let f=document.getElementById('form');f.style.display='block';document.getElementById('type').textContent=t;document.getElementById('timeBox').style.display=t.includes('VIP')?'block':'none';document.getElementById('time').required=t.includes('VIP');}
-function book(e){e.preventDefault();let n=document.getElementById('name').value;let s=document.getElementById('service').value;let tm=document.getElementById('time').value;let m='✅ تم الحجز بنجاح<br>'+type+'<br>الاسم: '+n+'<br>الخدمة: '+s+(type.includes('VIP')?'<br>الساعة: '+tm:'');document.getElementById('msg').innerHTML=m;}
+function showScreen2(t){type=t;document.getElementById('screen1').style.display='none';document.getElementById('screen2').style.display='block';window.scrollTo(0,0)}
+function showForm(){document.getElementById('screen2').style.display='none';document.getElementById('form').style.display='block';document.getElementById('type').textContent=type;window.scrollTo(0,0)}
+function book(e){e.preventDefault();let n=document.getElementById('name').value;let s=document.getElementById('service').value;let t=document.getElementById('time').value;document.getElementById('msg').textContent='تم الحجز يا '+n+'، '+type+'، '+s+(t?'، الساعة '+t:'')}
 </script>
 </body>
 </html>
