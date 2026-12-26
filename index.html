@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabi Coiffeur - دالتك</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:Arial}
+.screen{position:relative;max-width:520px;margin:auto}
+.screen img{width:100%;display:block}
+.btn{position:absolute;bottom:4.5%;width:42%;height:19%;cursor:pointer;background:transparent;border:0}
+.normal{right:5%}
+.vip{left:5%}
+form{display:none;max-width:520px;margin:auto;padding:22px;background:#111;color:#fff;border-top:2px solid #d4af37}
+h2{text-align:center;color:#e8c766;margin-bottom:14px}
+label{display:block;margin-top:12px}
+input,select{width:100%;padding:14px;margin-top:6px;border:0;border-radius:10px;font-size:16px}
+button.submit{width:100%;padding:15px;margin-top:20px;border:0;border-radius:12px;background:#d4af37;font-size:18px;font-weight:bold}
+#msg{text-align:center;color:#7CFC98;line-height:1.9;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="screen">
+<img src="received_1229486986701819.jpeg" alt="Tabi Coiffeur">
+<button class="btn normal" onclick="showForm('حجز عادي')" aria-label="حجز عادي"></button>
+<button class="btn vip" onclick="showForm('حجز VIP')" aria-label="حجز VIP"></button>
+</div>
+<form id="form" onsubmit="book(event)">
+<h2 id="type"></h2>
+<label>الاسم</label><input id="name" required>
+<label>رقم الهاتف</label><input id="phone" type="tel" required>
+<label>الخدمة</label>
+<select id="service"><option>قص شعر</option><option>قص + لحية</option><option>لحية</option><option>صباغة</option></select>
+<label>النهار</label><input id="date" type="date" required>
+<label>الساعة</label><input id="time" type="time" required>
+<button class="submit">تأكيد الحجز</button>
+<p id="msg"></p>
+</form>
+<script>
+let type='';
+function showForm(t){type=t;document.getElementById('type').textContent=t;let f=document.getElementById('form');f.style.display='block';f.scrollIntoView({behavior:'smooth'});}
+function book(e){e.preventDefault();document.getElementById('msg').innerHTML='✅ تسجل الحجز<br>'+type+'<br>'+document.getElementById('name').value+'<br>'+document.getElementById('service').value+'<br>'+document.getElementById('date').value+' - '+document.getElementById('time').value;}
+</script>
+</body>
+</html>
