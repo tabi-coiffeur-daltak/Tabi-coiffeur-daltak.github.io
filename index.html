@@ -29,18 +29,16 @@ button.submit{width:100%;padding:15px;margin-top:20px;border:0;border-radius:12p
 <form id="form" onsubmit="book(event)">
 <h2 id="type"></h2>
 <label>الاسم</label><input id="name" required>
-<label>رقم الهاتف</label><input id="phone" type="tel" required>
 <label>الخدمة</label>
-<select id="service"><option>قص شعر</option><option>قص + لحية</option><option>لحية</option><option>صباغة</option></select>
-<label>النهار</label><input id="date" type="date" required>
-<label>الساعة</label><input id="time" type="time" required>
+<select id="service"><option>حلاقة عادية</option><option>حلاقة عصرية (ديغرادي)</option><option>حلاقة أطفال</option><option>حلاقة + لحية</option><option>لحية برك</option><option>طراساج</option><option>طراساج + لحية</option><option>شيشوار عادي</option><option>شيشوار + ليسور (بروشينغ)</option><option>شيشوار + ليسور 3D</option><option>بروتين</option><option>تنظيف الوجه</option><option>ماسك</option></select>
+<div id="timeBox"><label>الساعة</label><input id="time" type="time"></div>
 <button class="submit">تأكيد الحجز</button>
 <p id="msg"></p>
 </form>
 <script>
 let type='';
-function showForm(t){type=t;document.getElementById('type').textContent=t;let f=document.getElementById('form');f.style.display='block';f.scrollIntoView({behavior:'smooth'});}
-function book(e){e.preventDefault();document.getElementById('msg').innerHTML='✅ تسجل الحجز<br>'+type+'<br>'+document.getElementById('name').value+'<br>'+document.getElementById('service').value+'<br>'+document.getElementById('date').value+' - '+document.getElementById('time').value;}
+function showForm(t){type=t;document.querySelector('.screen').style.display='none';let f=document.getElementById('form');f.style.display='block';document.getElementById('type').textContent=t;document.getElementById('timeBox').style.display=t.includes('VIP')?'block':'none';document.getElementById('time').required=t.includes('VIP');}
+function book(e){e.preventDefault();let n=document.getElementById('name').value;let s=document.getElementById('service').value;let tm=document.getElementById('time').value;let m='✅ تم الحجز بنجاح<br>'+type+'<br>الاسم: '+n+'<br>الخدمة: '+s+(type.includes('VIP')?'<br>الساعة: '+tm:'');document.getElementById('msg').innerHTML=m;}
 </script>
 </body>
 </html>
