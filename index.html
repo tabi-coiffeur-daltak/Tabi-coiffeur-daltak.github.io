@@ -2,46 +2,52 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tabi Coiffeur</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial}
+*{box-sizing:border-box}body{margin:0;background:#000}
 .screen{position:relative;max-width:520px;margin:auto}
 .screen img{width:100%;display:block;margin-top:-9%}
-.btn{position:absolute;bottom:14%;width:42%;height:18%;opacity:0;border:0}
+.btn{position:absolute;bottom:14%;width:42%;height:18%;opacity:0}
 .normal{right:5%}.vip{left:5%}
-#screen2{display:none;cursor:pointer}
-form{display:none;max-width:520px;margin:auto;padding:20px}
-h2{text-align:center;color:#e8c766}
-label{display:block;margin-top:12px}
-input,select{width:100%;padding:14px;margin-top:6px;font-size:16px}
-button.submit{width:100%;padding:15px;margin-top:20px;background:#e8c766;border:0;font-size:18px}
-#msg{text-align:center;color:#7CFC98;line-height:1.8}
+#screen2{display:none}
+#name{position:absolute;top:21.5%;right:4%;width:92%;height:6%;background:transparent;border:0;outline:0;color:#f5d67b;font-size:20px;padding:0 55px 0 10px}
+#name::placeholder{color:transparent}
+.svc{position:absolute;width:44%;height:6.3%;background:transparent;border:0;border-radius:10px;cursor:pointer}
+.svc.sel{box-shadow:inset 0 0 0 3px #ffbf00}
+.r{right:4%}.l{left:4%}
+#total{position:absolute;top:77.2%;left:31%;width:38%;height:6.5%;background:#070707;color:#ffbf00;font-size:30px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+#confirm{position:absolute;top:93.3%;right:4%;width:92%;height:6.6%;opacity:0}
 </style>
 </head>
 <body>
 <div class="screen" id="screen1">
-<img src="received_1229486986701819.jpeg" alt="Tabi Coiffeur">
-<button class="btn normal" onclick="showScreen2('حجز عادي')"></button>
-<button class="btn vip" onclick="showScreen2('حجز VIP')"></button>
+<img src="received_1229486986701819.jpeg" alt="Tabi">
+<button class="btn normal" onclick="show2()"></button>
+<button class="btn vip" onclick="show2()"></button>
 </div>
-<div class="screen" id="screen2" onclick="showForm()">
-<img src="received_1853146159138250.jpeg" alt="اختر الخدمة">
+<div class="screen" id="screen2">
+<img src="received_1853146159138250.jpeg" alt="خدمة">
+<input id="name" placeholder="مثال: محمد">
+<button class="svc r sel" style="top:32.7%" data-g="1" data-p="0" onclick="pick(this)"></button>
+<button class="svc l" style="top:32.7%" data-g="1" data-p="0" onclick="pick(this)"></button>
+<button class="svc r" style="top:40.1%" data-g="1" data-p="0" onclick="pick(this)"></button>
+<button class="svc l" style="top:40.1%" data-g="1" data-p="0" onclick="pick(this)"></button>
+<button class="svc r" style="top:48.6%" data-g="2" data-p="0" onclick="pick(this)"></button>
+<button class="svc l" style="top:48.6%" data-g="2" data-p="0" onclick="pick(this)"></button>
+<button class="svc r" style="top:55.3%" data-g="2" data-p="0" onclick="pick(this)"></button>
+<button class="svc l" style="top:55.3%" data-g="2" data-p="0" onclick="pick(this)"></button>
+<button class="svc r" style="top:63.9%" data-g="3" data-p="0" onclick="pick(this)"></button>
+<button class="svc l" style="top:63.9%" data-g="3" data-p="0" onclick="pick(this)"></button>
+<button class="svc r" style="top:70.9%" data-g="3" data-p="0" onclick="pick(this)"></button>
+<button class="svc l" style="top:70.9%" data-g="3" data-p="0" onclick="pick(this)"></button>
+<div id="total">0 دج</div>
+<button id="confirm" onclick="book()"></button>
 </div>
-<form id="form" onsubmit="book(event)">
-<h2 id="type"></h2>
-<label>الاسم</label><input id="name" required>
-<label>الخدمة</label>
-<select id="service"><option>حلاقة عادية</option><option>حلاقة + لحية</option><option>VIP</option></select>
-<div id="timeBox"><label>الساعة</label><input id="time" type="time"></div>
-<button class="submit">تأكيد الحجز</button>
-<p id="msg"></p>
-</form>
 <script>
-let type='';
-function showScreen2(t){type=t;document.getElementById('screen1').style.display='none';document.getElementById('screen2').style.display='block';window.scrollTo(0,0)}
-function showForm(){document.getElementById('screen2').style.display='none';document.getElementById('form').style.display='block';document.getElementById('type').textContent=type;window.scrollTo(0,0)}
-function book(e){e.preventDefault();let n=document.getElementById('name').value;let s=document.getElementById('service').value;let t=document.getElementById('time').value;document.getElementById('msg').textContent='تم الحجز يا '+n+'، '+type+'، '+s+(t?'، الساعة '+t:'')}
+function show2(){screen1.style.display='none';screen2.style.display='block';window.scrollTo(0,0)}
+function pick(b){let was=b.classList.contains('sel');document.querySelectorAll('[data-g="'+b.dataset.g+'"]').forEach(x=>x.classList.remove('sel'));if(!was)b.classList.add('sel');let t=0;document.querySelectorAll('.svc.sel').forEach(x=>t+=+x.dataset.p);total.textContent=t+' دج'}
+function book(){if(!name.value.trim()){alert('اكتب الاسم');name.focus();return}alert('تم الحجز يا '+name.value+'\nالمجموع: '+total.textContent)}
 </script>
 </body>
 </html>
