@@ -23,9 +23,10 @@ button.submit{width:100%;padding:15px;margin-top:20px;border:0;border-radius:12p
 <body>
 <div class="screen">
 <img src="received_1229486986701819.jpeg" alt="Tabi Coiffeur">
-<button class="btn normal" onclick="showForm('حجز عادي')" aria-label="حجز عادي"></button>
+<button class="btn normal" onclick="showScreen2()" aria-label="حجز عادي"></button>
 <button class="btn vip" onclick="showForm('حجز VIP')" aria-label="حجز VIP"></button>
 </div>
+<div id="screen2" style="display:none;max-width:520px;margin:auto"><img src="screen2.png.png" style="width:100%;display:block"></div>
 <form id="form" onsubmit="book(event)">
 <h2 id="type"></h2>
 <label>الاسم</label><input id="name" required>
@@ -37,6 +38,7 @@ button.submit{width:100%;padding:15px;margin-top:20px;border:0;border-radius:12p
 </form>
 <script>
 let type='';
+function showScreen2(){document.querySelector('.screen').style.display='none';document.getElementById('screen2').style.display='block';window.scrollTo(0,0)}
 function showForm(t){type=t;document.querySelector('.screen').style.display='none';let f=document.getElementById('form');f.style.display='block';document.getElementById('type').textContent=t;document.getElementById('timeBox').style.display=t.includes('VIP')?'block':'none';document.getElementById('time').required=t.includes('VIP');}
 function book(e){e.preventDefault();let n=document.getElementById('name').value;let s=document.getElementById('service').value;let tm=document.getElementById('time').value;let m='✅ تم الحجز بنجاح<br>'+type+'<br>الاسم: '+n+'<br>الخدمة: '+s+(type.includes('VIP')?'<br>الساعة: '+tm:'');document.getElementById('msg').innerHTML=m;}
 </script>
