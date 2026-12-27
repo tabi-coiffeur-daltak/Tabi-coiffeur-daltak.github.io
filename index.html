@@ -42,7 +42,7 @@ function book(e){e.preventDefault();let n=document.getElementById('name').value;
 </script>
 <script>
 document.getElementById('form').addEventListener('submit',function(){
-fetch('https://tabi-coiffure-74565-default-rtdb.europe-west1.firebasedatabase.app/bookings.json',{method:'POST',body:JSON.stringify({name:document.getElementById('name').value,service:document.getElementById('service').value,time:document.getElementById('time')?document.getElementById('time').value:'',type:type,date:new Date().toISOString()})});
+fetch('https://tabi-coiffure-74565-default-rtdb.firebaseio.com/bookings.json',{method:'POST',body:JSON.stringify({name:document.getElementById('name').value,service:document.getElementById('service').value,time:document.getElementById('time')?document.getElementById('time').value:'',type:type,date:new Date().toISOString()})});
 });
 </script>
 </body>
