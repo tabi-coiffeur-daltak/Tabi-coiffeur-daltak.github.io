@@ -40,5 +40,10 @@ let type='';
 function showForm(t){type=t;document.querySelector('.screen').style.display='none';let f=document.getElementById('form');f.style.display='block';document.getElementById('type').textContent=t;document.getElementById('timeBox').style.display=t.includes('VIP')?'block':'none';document.getElementById('time').required=t.includes('VIP');}
 function book(e){e.preventDefault();let n=document.getElementById('name').value;let s=document.getElementById('service').value;let tm=document.getElementById('time').value;let m='✅ تم الحجز بنجاح<br>'+type+'<br>الاسم: '+n+'<br>الخدمة: '+s+(type.includes('VIP')?'<br>الساعة: '+tm:'');document.getElementById('msg').innerHTML=m;}
 </script>
+<script>
+document.getElementById('form').addEventListener('submit',function(){
+fetch('https://tabi-coiffure-74565-default-rtdb.europe-west1.firebasedatabase.app/bookings.json',{method:'POST',body:JSON.stringify({name:document.getElementById('name').value,service:document.getElementById('service').value,time:document.getElementById('time')?document.getElementById('time').value:'',type:type,date:new Date().toISOString()})});
+});
+</script>
 </body>
 </html>
