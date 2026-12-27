@@ -46,6 +46,6 @@ function book(e){e.preventDefault();let n=document.getElementById('name').value;
 document.getElementById('form').addEventListener('submit',function(){
 fetch('https://tabi-coiffure-74565-default-rtdb.firebaseio.com/bookings.json',{method:'POST',body:JSON.stringify({name:document.getElementById('name').value,service:document.getElementById('service').value,time:document.getElementById('time')?document.getElementById('time').value:'',type:type,date:new Date().toISOString()})});
 });
-</script>
+</script><script>alert('وصل2');let t2=[1.5,1.5,26.4,26.4,33.1,33.1,45.7,45.7,53.7,53.7,61.7,61.7,69.1,69.1,80.4,86.4];document.querySelectorAll('#screen2 button.hot').forEach((b,i)=>{b.style.top=t2[i]+'%'});let st=document.createElement('style');st.textContent='.hot.sel{background:rgba(216,178,74,.9)!important}';document.head.appendChild(st);</script>
 </body>
 </html>
